@@ -35,6 +35,7 @@ The function prototype is
     new_pos = CXFORM( pos, source_frame, dest_frame, time )
 
 where:
+                            
     pos             is a vector of length 3, containing the position in source_frame 
                     coordinates. It can also be a 2-D array of size [3, M], where 
                     M is the number of points to convert
