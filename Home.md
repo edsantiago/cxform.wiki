@@ -1,8 +1,8 @@
-# CXFORM: Coordinate transformation package for IDL and C
+## CXFORM: Coordinate transformation package for IDL and C
 
 Originally written by Ed Santiago (LANL) and extended by Ryan Boller 
 
-## OVERVIEW
+### OVERVIEW
 
 The CXFORM package contains a set of routines to convert spacecraft coordinates from one system to another, i.e., GSE-->GSM.  It is written in C and can be used as either a C library (.so or .dll) or as an IDL function on most platforms (via its DLM -- Dynamically Loadable Module -- interface).
 
@@ -23,12 +23,12 @@ general, they are within 1% of the results of SSCWeb's calculations (based on GE
 If you find CXFORM to be useful (or have other comments), please let us know.   
 For one example of CXFORM in a production environment, visit the USGS EarthNow! Landsat Image Viewer http://earthnow.usgs.gov/.  By converting satellite positions and velocities from GEI to GEO, the exact ground track can be computed, enabling city names and the track itself to be properly located.
 
-## DOWNLOAD / INSTALLATION
+### DOWNLOAD / INSTALLATION
 
 Source code:
 compile using instructions in install.txt.  You will need the C compiler included in Xcode for MacOS X.
 
-## USAGE FROM IDL
+### USAGE FROM IDL
 
 The function prototype is
 
@@ -101,12 +101,12 @@ Note that if your data is imported as [M, 3] instead of [3, M], you can transpos
     IDL> correctArr = TRANSPOSE(originalArr)
 
 
-## USAGE FROM C
+### USAGE FROM C
 
 See main.c included in this package for an example of using CXFORM in C.
 See install.txt for instructions on building it on your platform.
 
-## TEST RESULTS
+### TEST RESULTS
 
 The bulk of the testing used SSCWeb's Locator Tabulator (http://sscweb.gsfc.nasa.gov/cgi-bin/sscweb/Locator.cgi) as the data source. As stated in the introduction, this service uses GEOPACK for its calculations. An included file, tester.c, was used to read in data from SSCWeb and compare it to the results of CXFORM.  In addition, one data point was used from the HelioCoords transformation package (http://www.space-plasma.qmul.ac.uk/heliocoords/) documentation as a sanity check and also as a test for the heliospheric systems that are not present in SSCWeb.
 
@@ -116,7 +116,7 @@ The bulk of the testing used SSCWeb's Locator Tabulator (http://sscweb.gsfc.nasa
 - Geocentric S/C Position from HelioCoords documentation, 1 data point (cxform/test_results/HelioCoord_Comparison.pdf)
 
 
-## COORDINATE SYSTEMS IMPLEMENTED
+### COORDINATE SYSTEMS IMPLEMENTED
 
 -  GEI          Geocentric Equatorial Inertial, also known as True Equator and True Equinox of Date, True of 
                Date (TOD), ECI, or GCI
@@ -127,13 +127,11 @@ The bulk of the testing used SSCWeb's Locator Tabulator (http://sscweb.gsfc.nasa
 -  GSE            Geocentric Solar Ecliptic
 -  GSM            Geocentric Solar Magnetospheric
 -  SM             Solar Magnetic
--  RTN*           Radial Tangential Normal (Earth-centered)
 -  GSEQ           Geocentric Solar Equatorial
 -  HEE            Heliocentric Earth Ecliptic
 -  HAE            Heliocentric Aries Ecliptic
 -  HEEQ           Heliocentric Earth Equatorial
-
-  * = this system has not been implemented/tested and should be treated as such
+-  RTN           Radial Tangential Normal (Earth-centered) [not implemented/tested]
 
 ### ADDING NEW COORDINATE SYSTEMS
 
@@ -154,7 +152,7 @@ Here's what you do:
 
 If it works, please send in your code.  
 
-## VERSION HISTORY
+### VERSION HISTORY
 
 -  2000/06/21  v0.2   Ed Santiago:  Last released version from Ed.
 -  2003/09/12  v0.3   Ryan Boller:  First modified version from Ryan.  Added RTN
@@ -180,7 +178,7 @@ If it works, please send in your code.
             problem on 64-bit machines (now using IDL_MEMINT instead of IDL_LONG
             in cxform-dlm.c).
 
-## KNOWN ISSUES / TODOs
+### KNOWN ISSUES / TODOs
 
 - Mac shared object does not link with C objects.  May need to convert to a
   dylib.  The shared object does work with the IDL DLM interface, though.
