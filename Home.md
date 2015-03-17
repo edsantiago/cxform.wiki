@@ -35,17 +35,19 @@ The function prototype is
     new_pos = CXFORM( pos, source_frame, dest_frame, time )
 
 where:
-    pos             is a vector of length 3, containing the position in source_frame coordinates. It can also be 
-                    a 2-D array of size [3, M], where M is the number of points to convert
+    pos             is a vector of length 3, containing the position in source_frame 
+                    coordinates. It can also be a 2-D array of size [3, M], where 
+                    M is the number of points to convert
 
-    source_frame    is an ASCII string naming the source coordinate system, e.g., 'GSE', 'J2000'.  See 
-                    "Coordinate Systems Implemented" below.
+    source_frame    is an ASCII string naming the source coordinate system, e.g., 
+                    'GSE', 'J2000'.  See "Coordinate Systems Implemented" below.
 
     dest_frame      is also an ASCII string, naming the destination coordinate system.
 
-    time            is "ephemeris seconds past J2000 (1 Jan 2000 12:00)". The "date2es" function converts a 
-                    standard Gregorian time (mm,dd,yyyy) to Ephemeris Seconds past/before J2000. 
-                    See the included "date2es.pro" file for more details.
+    time            is "ephemeris seconds past J2000 (1 Jan 2000 12:00)". The 
+                    "date2es" function converts a standard Gregorian time (mm,dd,yyyy) 
+                    to Ephemeris Seconds past/before J2000. See the included 
+                    "date2es.pro" file for more details.
 
     new_pos         is the position, in dest_frame coordinates.
 
