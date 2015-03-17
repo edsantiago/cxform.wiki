@@ -2,9 +2,8 @@ CXFORM: Coordinate transformation package for IDL and C
 
 Originally written by Ed Santiago (LANL)
 Extended by Ryan Boller 
-============================
+
   OVERVIEW
-============================
 
 The CXFORM package contains a set of routines to convert spacecraft coordinates from one system to another, i.e., GSE-->GSM.  It is written in C and can be used as either a C library (.so or .dll) or as an IDL function on most platforms (via its DLM -- Dynamically Loadable Module -- interface).
 
@@ -25,18 +24,12 @@ general, they are within 1% of the results of SSCWeb's calculations (based on GE
 If you find CXFORM to be useful (or have other comments), please let us know.   
 For one example of CXFORM in a production environment, visit the USGS EarthNow! Landsat Image Viewer http://earthnow.usgs.gov/.  By converting satellite positions and velocities from GEI to GEO, the exact ground track can be computed, enabling city names and the track itself to be properly located.
 
-
-============================
   DOWNLOAD / INSTALLATION
-============================
 
 Source code:
 compile using instructions in install.txt.  You will need the C compiler included in Xcode for MacOS X.
 
-
-============================
   USAGE FROM IDL
-============================
 
 The function prototype is
 
@@ -109,18 +102,12 @@ Note that if your data is imported as [M, 3] instead of [3, M], you can transpos
     IDL> correctArr = TRANSPOSE(originalArr)
 
 
-        
-============================
-  USAGE FROM C
-============================
+   USAGE FROM C
 
 See main.c included in this package for an example of using CXFORM in C.
 See install.txt for instructions on building it on your platform.
 
-
-============================
   TEST RESULTS
-============================
 
 The bulk of the testing used SSCWeb's Locator Tabulator (http://sscweb.gsfc.nasa.gov/cgi-bin/sscweb/Locator.cgi) as the data source. As stated in the introduction, this service uses GEOPACK for its calculations. An included file, tester.c, was used to read in data from SSCWeb and compare it to the results of CXFORM.  In addition, one data point was used from the HelioCoords transformation package (http://www.space-plasma.qmul.ac.uk/heliocoords/) documentation as a sanity check and also as a test for the heliospheric systems that are not present in SSCWeb.
 
@@ -130,35 +117,28 @@ IMP-8 data, year 2003, ~40k data points (cxform/test_results/HelioCoord_Comparis
 Geocentric S/C Position from HelioCoords documentation, 1 data point (cxform/test_results/HelioCoord_Comparison.pdf)
 
 
-
-==================================
   COORDINATE SYSTEMS IMPLEMENTED
-==================================
 
-GEI            Geocentric Equatorial Inertial, also known as True Equator and True Equinox of Date, True of Date 
-               (TOD), ECI, or GCI
-J2000          Geocentric Equatorial Inertial for epoch J2000.0 (GEI2000), also known as Mean Equator and Mean 
+  GEI          Geocentric Equatorial Inertial, also known as True Equator and True Equinox of Date, True of 
+               Date (TOD), ECI, or GCI
+  J2000          Geocentric Equatorial Inertial for epoch J2000.0 (GEI2000), also known as Mean Equator and Mean 
                Equinox of J2000.0
-GEO            Geographic, also known as Greenwich Rotating Coordinates (GRC), or Earth-fixed Greenwich (EFG)
-MAG            Geomagnetic
-GSE            Geocentric Solar Ecliptic
-GSM            Geocentric Solar Magnetospheric
-SM             Solar Magnetic
-RTN*           Radial Tangential Normal (Earth-centered)
-GSEQ           Geocentric Solar Equatorial
-HEE            Heliocentric Earth Ecliptic
-HAE            Heliocentric Aries Ecliptic
-HEEQ           Heliocentric Earth Equatorial
+  GEO            Geographic, also known as Greenwich Rotating Coordinates (GRC), or Earth-fixed Greenwich (EFG)
+  MAG            Geomagnetic
+  GSE            Geocentric Solar Ecliptic
+  GSM            Geocentric Solar Magnetospheric
+  SM             Solar Magnetic
+  RTN*           Radial Tangential Normal (Earth-centered)
+  GSEQ           Geocentric Solar Equatorial
+  HEE            Heliocentric Earth Ecliptic
+  HAE            Heliocentric Aries Ecliptic
+  HEEQ           Heliocentric Earth Equatorial
 
-* = this system has not been implemented/tested and should be treated as such
+  * = this system has not been implemented/tested and should be treated as such
 
-=================================
   ADDING NEW COORDINATE SYSTEMS
-=================================
 
-This package has been designed to allow for easy additions of new coordinate systems.
-
-All you need to do is define one transformation between the new system and any of the existing ones.  Once you do that, the Perl script will generate code to convert to all others.  This, of course, means that a working copy of Perl must be installed.  You will need the IxHash module if it is not already installed.
+This package has been designed to allow for easy additions of new coordinate systems. All you need to do is define one transformation between the new system and any of the existing ones.  Once you do that, the Perl script will generate code to convert to all others.  This, of course, means that a working copy of Perl must be installed.  You will need the IxHash module if it is not already installed.
 It can be found at http://search.cpan.org/dist/Tie-IxHash/
 
 Here's what you do:
@@ -175,37 +155,33 @@ Here's what you do:
 
 If it works, please send in your code.  
 
-============================
   VERSION HISTORY
-============================
 
-2000/06/21  v0.2   Ed Santiago:  Last released version from Ed.
-2003/09/12  v0.3   Ryan Boller:  First modified version from Ryan.  Added RTN
+  2000/06/21  v0.2   Ed Santiago:  Last released version from Ed.
+  2003/09/12  v0.3   Ryan Boller:  First modified version from Ryan.  Added RTN
             and GSEQ systems, IGRF model, slightly different time
             manipulation, Windows support, additional documentation, and
             standalone C functionality.
-2004/03/19  v0.4  Ryan Boller:  Updated Makefile to auto-detect platform and
+  2004/03/19  v0.4  Ryan Boller:  Updated Makefile to auto-detect platform and
             to build under Mac OS X.  HEEQ system now implemented by Kristi
             Keller.
-2004/05/21  v0.5  Ryan Boller:  Fixed small discrepancy in calculation of
+  2004/05/21  v0.5  Ryan Boller:  Fixed small discrepancy in calculation of
             T0 and lambda0.  Results now match those of SSCWeb's (GEOPACK-
             based) when the mag pole lat/lon is fixed to their values,
             as they haven't updated their IGRF coefficients.
-2004/12/01  v0.6  Ryan Boller: Finished comprehensive testing, posted results.
+  2004/12/01  v0.6  Ryan Boller: Finished comprehensive testing, posted results.
             Updated IGRF to Revision 9 (http://www.ngdc.noaa.gov/IAGA/vmod/igrf.html).  
             Moved cxRound, date2es, and gregorian_calendar_to_jd to cxform-manual.c 
             so it is included in the shared library.
-2006/10/19  v0.7  Ryan Boller: Updated IGRF coefficients to 10th generation.
+  2006/10/19  v0.7  Ryan Boller: Updated IGRF coefficients to 10th generation.
             Fixed IDL DLM interface under Windows XP & IDL 6.0+. Updated
             installation documentation.
-2009/11/25  v0.71  Ryan Boller: Updated Mac compiler flags to compile 32- and 
+  2009/11/25  v0.71  Ryan Boller: Updated Mac compiler flags to compile 32- and 
             64-bit versions on Intel- and PPC-based CPUs.  Fixed memory pointer
             problem on 64-bit machines (now using IDL_MEMINT instead of IDL_LONG
             in cxform-dlm.c).
 
-============================
   KNOWN ISSUES / TODOs
-============================
 
 - Mac shared object does not link with C objects.  May need to convert to a
   dylib.  The shared object does work with the IDL DLM interface, though.
