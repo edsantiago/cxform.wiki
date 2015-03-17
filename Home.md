@@ -134,7 +134,7 @@ The bulk of the testing used SSCWeb's Locator Tabulator (http://sscweb.gsfc.nasa
 -  HEE            Heliocentric Earth Ecliptic
 -  HAE            Heliocentric Aries Ecliptic
 -  HEEQ           Heliocentric Earth Equatorial
--  RTN           Radial Tangential Normal (Earth-centered) [not implemented/tested]
+-  RTN            [not fully implemented/tested] Radial Tangential Normal (Earth-centered) 
 
 ### ADDING NEW COORDINATE SYSTEMS
 
